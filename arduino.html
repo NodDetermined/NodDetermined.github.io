@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arduino Projects | Engineering Journal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">ENGINEERING JOURNAL</a>
+        <nav>
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="arduino.html" class="nav-link">Arduino Projects</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <p class="tag">HARDWARE · EMBEDDED SYSTEMS · ARDUINO</p>
+
+        <h1>Arduino Projects</h1>
+
+        <p class="intro">
+            Experiments in electronics, embedded systems, and the
+            interaction between hardware and software.
+        </p>
+
+        <!-- PROJECT 01 -->
+
+        <section class="project">
+
+            <p class="tag">PROJECT 01 · COMPLETED</p>
+
+            <h2>Joystick LED Controller</h2>
+
+            <p>
+                A directional LED control system built using an Arduino,
+                a two-axis analog joystick, and four LEDs.
+            </p>
+
+            <h3>Project Overview</h3>
+
+            <p>
+                The objective was to translate physical joystick movement
+                into electronic output. By reading the joystick's X and Y
+                analog values, the Arduino identifies directional input
+                and activates the corresponding LED.
+            </p>
+
+            <p>
+                The controller supports four cardinal directions:
+                up, down, left, and right. Each direction activates
+                its own LED. Pressing the joystick's integrated button
+                activates all four LEDs simultaneously.
+            </p>
+
+            <h3>Hardware Components</h3>
+
+            <ul>
+                <li>Arduino-compatible microcontroller</li>
+                <li>Two-axis analog joystick module</li>
+                <li>Four LEDs</li>
+                <li>Four current-limiting resistors</li>
+                <li>Breadboard</li>
+                <li>Jumper wires</li>
+            </ul>
+
+            <h3>How It Works</h3>
+
+            <p>
+                The joystick provides two analog signals, representing
+                horizontal and vertical movement. The Arduino reads
+                these signals through its analog inputs.
+            </p>
+
+            <p>
+                Conditional statements compare the readings against
+                predefined thresholds. Depending on the detected
+                direction, the corresponding digital output is activated.
+            </p>
+
+            <p>
+                The joystick's push button provides a separate digital
+                input. When pressed, the program activates all four
+                LED outputs.
+            </p>
+
+            <h3>What I Learned</h3>
+
+            <ul>
+                <li>Reading analog input from physical sensors.</li>
+                <li>Using conditional logic to interpret sensor data.</li>
+                <li>Controlling multiple digital outputs independently.</li>
+                <li>Using a shared ground connection in a circuit.</li>
+                <li>Connecting physical hardware behavior to software logic.</li>
+            </ul>
+
+            <h3>Project Demonstration</h3>
+
+            <p>
+                [Add your own photographs, circuit diagrams,
+                and demonstration video here.]
+            </p>
+
+            <div class="project-gallery">
+                <!-- Add your image paths here -->
+            </div>
+
+            <p class="status">Status: Completed and tested</p>
+
+        </section>
+
+        <!-- FUTURE PROJECTS -->
+
+        <section class="project future">
+            <p class="tag">PROJECT 02 · COMING SOON</p>
+            <h2>Future Hardware Experiments</h2>
+            <p>
+                More experiments in Arduino electronics,
+                digital logic, and embedded systems.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Computer Engineering · Personal Technical Projects</p>
+        <p>© <span id="year"></span> Engineering Journal</p>
+    </footer>
+
+</body>
+</html>
