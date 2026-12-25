@@ -24,8 +24,8 @@
         <h1>Arduino Projects</h1>
 
         <p class="intro">
-            Experiments in electronics, embedded systems, and the
-            interaction between hardware and software.
+            Experiments in electronics and embedded systems using Arduino.
+            Projects 01 and beyond were made using Freenove RFID Starter Kit V2.0
         </p>
 
         <!-- PROJECT 01 -->
@@ -88,6 +88,23 @@
                 LED outputs.
             </p>
 
+            <h3>Project Development: Start to End</h3>
+
+            <p>
+                The idea for this project came from a video someone shared with me demonstrating a joystick-controlled LED system. I wanted to recreate the concept myself, but first needed to understand how the joystick actually functioned and how its electrical connections communicated with the Arduino.
+
+                I began by revisiting tutorials on joystick modules, circuit wiring, and analog inputs. I learned that the joystick contains two rotary potentiometers, which independently measure horizontal and vertical movement. These movements produce changing voltage values that the Arduino can interpret through its analog input pins.
+
+                Once I understood the underlying mechanism, I connected the joystick to the control board and began observing its readings. I used the Arduino Serial Monitor to continuously display the X and Y values as I moved the joystick in different directions. This gave me repeated feedback about how the joystick translated physical movement into numerical data.
+
+                After understanding the readings, I arranged four LEDs in a diamond pattern, corresponding to the four cardinal directions. I then wrote a program that continuously read the joystick's X and Y values and used conditional statements to activate the appropriate LED.
+
+                Rather than attempting to build the entire circuit and program at once, I first completed and documented the wiring and code for an individual LED. I included descriptive code comments, such as // top, // bottom, and // reset LED brightness, to keep the program organized and make subsequent modifications easier.
+
+                By storing the joystick readings in variables, I could compare the two axes against selected thresholds and determine which LED should activate. This allowed the physical movement of the joystick to translate into a corresponding electronic output.
+
+                Finally, I incorporated the joystick's push-button functionality. Pressing the button activates all four LEDs simultaneously, providing an additional input beyond directional movement.
+            </p>
             <h3>What I Learned</h3>
 
             <ul>
