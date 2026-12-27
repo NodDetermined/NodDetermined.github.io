@@ -73,22 +73,45 @@
 
             <!-- COMPONENTS -->
 
-            <h3>Hardware Components</h3>
+<h3>Component List</h3>
 
-            <ul>
-                <li>Arduino-compatible microcontroller</li>
-                <li>Two-axis analog joystick</li>
-                <li>Four LEDs</li>
-                <li>Four current-limiting resistors</li>
-                <li>Breadboard</li>
-                <li>Jumper wires</li>
-            </ul>
+<div class="component-grid">
+
+    <div class="component">
+        <p>Control board x1</p>
+        <img src="projects/Joystick_LED_Controller/images/Component-Arduino_UNO.jpg" alt="Arduino-compatible control board">
+    </div>
+
+    <div class="component">
+        <img src="projects/Joystick_LED_Controller/images/Component-Breadboard.jpg" alt="Breadboard">
+    </div>
+
+    <div class="component">
+        <img src="projects/Joystick_LED_Controller/images/Component-Joystick.jpg" alt="Two-axis analog joystick">
+    </div>
+
+    <div class="component">
+        <img src="projects/Joystick_LED_Controller/images/Component-LEDs.jpg" alt="LED">
+    </div>
+
+    <div class="component">
+        <img src="projects/Joystick_LED_Controller/images/Component-Resistors.jpg" alt="220 ohm resistor">
+    </div>
+
+    <div class="component">
+        <img src="projects/Joystick_LED_Controller/images/Component-Jumper-Wires.jpg" alt="Male-to-male jumper wire">
+    </div>
+
+</div>
+<p class="project-meta">Component images: Freenove tutorial</p>
 
 
             <!-- HOW IT WORKS -->
 
             <h3>How It Works</h3>
-
+            <img class="explanation-image"
+            src="projects/Joystick_LED_Controller/images/Component-Joystick-Explanation.jpg"
+            alt="Joystick explanation, axes and pin diagram">
             <p>
                 The joystick contains two rotary potentiometers that
                 independently measure horizontal and vertical movement.
@@ -213,24 +236,49 @@
 
             <!-- ANALOG READINGS -->
 
-            <h3>Reading the Joystick's Coordinates</h3>
+<h3>Reading the Joystick's Coordinates</h3>
 
-            <p>
-                The Serial Monitor allowed me to observe the joystick's
-                analog readings as I moved it. These readings helped
-                establish the thresholds used to distinguish between
-                directional inputs.
-            </p>
+<p>
+    The Serial Monitor let me watch the joystick's readings change
+    as I moved it. Comparing each position with the neutral one
+    helped me choose the thresholds for each direction.
+</p>
 
-            <figure class="serial-image">
-                <img
-                    src="projects/Joystick_LED_Controller/images/Neutral-State-Serial-Coordinates.png"
-                    alt="Serial Monitor showing joystick coordinates">
-                <figcaption>
-                    Serial Monitor displaying joystick readings
-                    in the neutral position.
-                </figcaption>
-            </figure>
+<figure class="serial-image">
+    <img src="projects/Joystick_LED_Controller/images/joystick-neutral-Serial-Coordinates.jpg"
+         alt="Serial Monitor readings in the neutral position">
+    <figcaption><strong>Neutral (X: 519, Y: 504):</strong> Joystick at rest, all LEDs off.</figcaption>
+</figure>
+
+<figure class="serial-image">
+    <img src="projects/Joystick_LED_Controller/images/joystick-up-Serial-Coordinates.jpg"
+         alt="Serial Monitor readings when pushed up">
+    <figcaption><strong>Up (X: 519, Y: 1023):</strong> Pushing up moves one axis away from its resting value, lighting the top LED.</figcaption>
+</figure>
+
+<figure class="serial-image">
+    <img src="projects/Joystick_LED_Controller/images/joystick-down-Serial-Coordinates.jpg"
+         alt="Serial Monitor readings when pushed down">
+    <figcaption><strong>Down (X: 519, Y: 0):</strong> The same axis moves the opposite way, lighting the bottom LED.</figcaption>
+</figure>
+
+<figure class="serial-image">
+    <img src="projects/Joystick_LED_Controller/images/joystick-left-Serial-Coordinates.jpg"
+         alt="Serial Monitor readings when pushed left">
+    <figcaption><strong>Left (X: 0, Y: 504):</strong> The other axis moves away from rest, lighting the left LED.</figcaption>
+</figure>
+
+<figure class="serial-image">
+    <img src="projects/Joystick_LED_Controller/images/joystick-right-Serial-Coordinates.jpg"
+         alt="Serial Monitor readings when pushed right">
+    <figcaption><strong>Right (X: 1023, Y: 504):</strong> That axis moves the opposite way, lighting the right LED.</figcaption>
+</figure>
+
+<figure class="serial-image">
+    <img src="projects/Joystick_LED_Controller/images/joystick-buttonpress-Serial-Coordinates.jpg"
+         alt="Serial Monitor readings during a button press">
+    <figcaption><strong>Button press: (X: 519, Y: 504, Z: 1-->0)</strong> The button is read as a separate digital input and lights all four LEDs.</figcaption>
+</figure>
 
 
             <!-- FOUR DIRECTIONAL LED DEMONSTRATIONS -->
@@ -290,16 +338,23 @@
                 push button activates all four LEDs simultaneously.
             </p>
 
-            <div class="circuit-gallery">
+            <div class="circuit-gallery state-gallery">
 
-                <figure>
-                    <img
-                        src="projects/Joystick_LED_Controller/images/joystick-neutral.jpg"
-                        alt="Joystick in neutral position">
-                    <figcaption>Neutral joystick position</figcaption>
-                </figure>
+            <figure>
+            <figcaption><strong>Neutral:</strong> joystick at rest, LEDs off</figcaption>
+            <img
+                src="projects/Joystick_LED_Controller/images/joystick-neutral.jpg"
+                alt="Joystick at rest with all LEDs off">
+            </figure>
 
-            </div>
+            <figure>
+                <figcaption><strong>Button pressed:</strong> all four LEDs on</figcaption>
+                <img
+                    src="projects/Joystick_LED_Controller/images/joystick-buttonpress.jpg"
+                    alt="Joystick button pressed with all four LEDs lit">
+            </figure>
+
+           </div>
 
 
             <!-- VIDEO -->
@@ -336,7 +391,7 @@
                 class="source-link"
                 href="projects/Joystick_LED_Controller/Joystick_LED_Controller.ino"
                 target="_blank">
-                View Arduino Source Code →
+                Download/View Arduino Source Code →
             </a>
 
 
@@ -345,12 +400,12 @@
             <h3>What I Learned</h3>
 
             <ul>
-                <li>Reading analog input from physical sensors.</li>
-                <li>Using conditional logic to interpret sensor data.</li>
-                <li>Controlling multiple digital outputs independently.</li>
-                <li>Understanding shared ground connections.</li>
+                <li>How to read values from the joystick</li>
+                <li>How to use if statements to decide which LED turns on</li>
+                <li>How to control each LED separately</li>
+                <li>Why the parts need a shared ground</li>
                 <li>Connecting physical hardware behavior to software logic.</li>
-                <li>Testing and debugging an electronic system incrementally.</li>
+                <li>To test one piece at a time, which makes problems easier to find</li>
             </ul>
 
             <p class="status">Status: Completed and tested</p>
