@@ -1,13 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Arduino Projects | Engineering Journal</title>
+
+    <!-- External CSS and JavaScript -->
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
+
 <body>
+
+    <!-- NAVIGATION BAR -->
 
     <header class="navbar">
         <a href="index.html" class="logo">ENGINEERING JOURNAL</a>
@@ -17,7 +24,8 @@
         </nav>
     </header>
 
-    <main class="container">
+
+    <main class="container arduino-page">
 
         <p class="tag">HARDWARE · EMBEDDED SYSTEMS · ARDUINO</p>
 
@@ -25,8 +33,10 @@
 
         <p class="intro">
             Experiments in electronics and embedded systems using Arduino.
-            Projects 01 and beyond were made using Freenove RFID Starter Kit V2.0
+            Projects 01 and beyond were developed using the
+            Freenove RFID Starter Kit V2.0.
         </p>
+
 
         <!-- PROJECT 01 -->
 
@@ -40,6 +50,9 @@
                 A directional LED control system built using an Arduino,
                 a two-axis analog joystick, and four LEDs.
             </p>
+
+
+            <!-- OVERVIEW -->
 
             <h3>Project Overview</h3>
 
@@ -57,91 +70,313 @@
                 activates all four LEDs simultaneously.
             </p>
 
+
+            <!-- COMPONENTS -->
+
             <h3>Hardware Components</h3>
 
             <ul>
                 <li>Arduino-compatible microcontroller</li>
-                <li>Two-axis analog joystick module</li>
+                <li>Two-axis analog joystick</li>
                 <li>Four LEDs</li>
                 <li>Four current-limiting resistors</li>
                 <li>Breadboard</li>
                 <li>Jumper wires</li>
             </ul>
 
+
+            <!-- HOW IT WORKS -->
+
             <h3>How It Works</h3>
 
             <p>
-                The joystick provides two analog signals, representing
-                horizontal and vertical movement. The Arduino reads
-                these signals through its analog inputs.
+                The joystick contains two rotary potentiometers that
+                independently measure horizontal and vertical movement.
+                These produce changing analog voltage signals.
             </p>
 
             <p>
-                Conditional statements compare the readings against
-                predefined thresholds. Depending on the detected
-                direction, the corresponding digital output is activated.
+                The Arduino reads these signals through its analog
+                input pins. Conditional statements compare the readings
+                against selected thresholds to determine the direction
+                of movement and activate the corresponding digital output.
             </p>
 
             <p>
-                The joystick's push button provides a separate digital
-                input. When pressed, the program activates all four
-                LED outputs.
+                The joystick's push button provides an additional
+                digital input. When pressed, the program activates
+                all four LED outputs.
             </p>
+
+
+            <!-- DEVELOPMENT -->
 
             <h3>Project Development: Start to End</h3>
 
+            <h4>1. Understanding the Joystick</h4>
+
             <p>
-                The idea for this project came from a video someone shared with me demonstrating a joystick-controlled LED system. I wanted to recreate the concept myself, but first needed to understand how the joystick actually functioned and how its electrical connections communicated with the Arduino.
-
-                I began by revisiting tutorials on joystick modules, circuit wiring, and analog inputs. I learned that the joystick contains two rotary potentiometers, which independently measure horizontal and vertical movement. These movements produce changing voltage values that the Arduino can interpret through its analog input pins.
-
-                Once I understood the underlying mechanism, I connected the joystick to the control board and began observing its readings. I used the Arduino Serial Monitor to continuously display the X and Y values as I moved the joystick in different directions. This gave me repeated feedback about how the joystick translated physical movement into numerical data.
-
-                After understanding the readings, I arranged four LEDs in a diamond pattern, corresponding to the four cardinal directions. I then wrote a program that continuously read the joystick's X and Y values and used conditional statements to activate the appropriate LED.
-
-                Rather than attempting to build the entire circuit and program at once, I first completed and documented the wiring and code for an individual LED. I included descriptive code comments, such as // top, // bottom, and // reset LED brightness, to keep the program organized and make subsequent modifications easier.
-
-                By storing the joystick readings in variables, I could compare the two axes against selected thresholds and determine which LED should activate. This allowed the physical movement of the joystick to translate into a corresponding electronic output.
-
-                Finally, I incorporated the joystick's push-button functionality. Pressing the button activates all four LEDs simultaneously, providing an additional input beyond directional movement.
+                The idea came from a video someone shared with me
+                demonstrating a joystick-controlled LED system.
+                Before recreating it, I needed to understand how
+                the joystick worked and how its electrical connections
+                communicated with the Arduino.
             </p>
+
+            <p>
+                I revisited tutorials on joystick modules, circuit
+                wiring, and analog inputs. I learned how the two
+                potentiometers inside the joystick independently
+                measure movement along the X and Y axes.
+            </p>
+
+
+            <h4>2. Observing Analog Readings</h4>
+
+            <p>
+                After wiring the joystick to the control board,
+                I used the Arduino Serial Monitor to continuously
+                display its X and Y readings while moving it in
+                different directions.
+            </p>
+
+            <p>
+                This provided repeated feedback on how physical
+                movement translated into numerical values.
+                By observing these readings over time, I could
+                identify the ranges associated with each direction.
+            </p>
+
+
+            <h4>3. Building the LED Circuit</h4>
+
+            <p>
+                Once I understood the joystick's readings, I arranged
+                four LEDs in a diamond pattern, with each LED
+                corresponding to one cardinal direction.
+            </p>
+
+            <p>
+                I first completed and documented the wiring and code
+                for an individual LED before expanding the circuit.
+                I also added descriptive comments, such as
+                <code>// top</code>, <code>// bottom</code>, and
+                <code>// reset LED brightness</code>, to keep the
+                program organized.
+            </p>
+
+
+            <h4>4. Programming and Testing</h4>
+
+            <p>
+                I stored the joystick's X and Y readings in variables
+                and used conditional statements to compare them
+                against selected thresholds.
+            </p>
+
+            <p>
+                I tested each of the four directions individually,
+                verifying that the correct LED illuminated in response
+                to each movement. Finally, I incorporated the
+                joystick's push-button functionality, which activates
+                all four LEDs simultaneously.
+            </p>
+
+
+            <!-- CIRCUIT PHOTOGRAPHS -->
+
+            <h3>Circuit Design</h3>
+
+            <p>
+                The completed circuit connects the joystick and
+                four LEDs to the Arduino through a breadboard.
+            </p>
+
+            <div class="circuit-gallery">
+
+                <figure>
+                    <img
+                        src="projects/Joystick_LED_Controller/images/joystick-circuit1.jpg"
+                        alt="Joystick LED circuit, first view">
+                    <figcaption>Completed circuit — View 1</figcaption>
+                </figure>
+
+                <figure>
+                    <img
+                        src="projects/Joystick_LED_Controller/images/joystick-circuit2.jpg"
+                        alt="Joystick LED circuit, second view">
+                    <figcaption>Completed circuit — View 2</figcaption>
+                </figure>
+
+            </div>
+
+
+            <!-- ANALOG READINGS -->
+
+            <h3>Reading the Joystick's Coordinates</h3>
+
+            <p>
+                The Serial Monitor allowed me to observe the joystick's
+                analog readings as I moved it. These readings helped
+                establish the thresholds used to distinguish between
+                directional inputs.
+            </p>
+
+            <figure class="serial-image">
+                <img
+                    src="projects/Joystick_LED_Controller/images/Neutral-State-Serial-Coordinates.png"
+                    alt="Serial Monitor showing joystick coordinates">
+                <figcaption>
+                    Serial Monitor displaying joystick readings
+                    in the neutral position.
+                </figcaption>
+            </figure>
+
+
+            <!-- FOUR DIRECTIONAL LED DEMONSTRATIONS -->
+
+            <h3>Four-Direction LED Demonstration</h3>
+
+            <p>
+                Each LED corresponds to one cardinal direction.
+                The photographs below show the individual LED
+                responses to joystick movement.
+            </p>
+
+            <div class="direction-grid">
+
+                <figure class="direction-card direction-up">
+                    <img
+                        src="projects/Joystick_LED_Controller/images/joystick-up.jpg"
+                        alt="Upper LED illuminated">
+                    <figcaption>UP</figcaption>
+                </figure>
+
+                <figure class="direction-card direction-left">
+                    <img
+                        src="projects/Joystick_LED_Controller/images/joystick-left.jpg"
+                        alt="Left LED illuminated">
+                    <figcaption>LEFT</figcaption>
+                </figure>
+
+                <div class="direction-center">
+                    JOYSTICK
+                </div>
+
+                <figure class="direction-card direction-right">
+                    <img
+                        src="projects/Joystick_LED_Controller/images/joystick-right.jpg"
+                        alt="Right LED illuminated">
+                    <figcaption>RIGHT</figcaption>
+                </figure>
+
+                <figure class="direction-card direction-down">
+                    <img
+                        src="projects/Joystick_LED_Controller/images/joystick-down.jpg"
+                        alt="Lower LED illuminated">
+                    <figcaption>DOWN</figcaption>
+                </figure>
+
+            </div>
+
+
+            <!-- NEUTRAL AND BUTTON -->
+
+            <h3>Neutral Position and Push Button</h3>
+
+            <p>
+                When the joystick returns to its neutral position,
+                the directional LEDs turn off. Pressing the integrated
+                push button activates all four LEDs simultaneously.
+            </p>
+
+            <div class="circuit-gallery">
+
+                <figure>
+                    <img
+                        src="projects/Joystick_LED_Controller/images/joystick-neutral.jpg"
+                        alt="Joystick in neutral position">
+                    <figcaption>Neutral joystick position</figcaption>
+                </figure>
+
+            </div>
+
+
+            <!-- VIDEO -->
+
+            <h3>Full Project Demonstration</h3>
+
+            <p>
+                The following video demonstrates the completed
+                joystick controller in operation, including its
+                directional LED responses.
+            </p>
+
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/8MoXNKflEtg"
+                    title="Joystick LED Controller Demonstration"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+
+            <!-- SOURCE CODE -->
+
+            <h3>Arduino Source Code</h3>
+
+            <p>
+                The program uses analog readings, variables,
+                conditional statements, and digital outputs to
+                translate joystick movement into LED activation.
+            </p>
+
+            <a
+                class="source-link"
+                href="projects/Joystick_LED_Controller/Joystick_LED_Controller.ino"
+                target="_blank">
+                View Arduino Source Code →
+            </a>
+
+
+            <!-- REFLECTION -->
+
             <h3>What I Learned</h3>
 
             <ul>
                 <li>Reading analog input from physical sensors.</li>
                 <li>Using conditional logic to interpret sensor data.</li>
                 <li>Controlling multiple digital outputs independently.</li>
-                <li>Using a shared ground connection in a circuit.</li>
+                <li>Understanding shared ground connections.</li>
                 <li>Connecting physical hardware behavior to software logic.</li>
+                <li>Testing and debugging an electronic system incrementally.</li>
             </ul>
-
-            <h3>Project Demonstration</h3>
-
-            <p>
-                [Add your own photographs, circuit diagrams,
-                and demonstration video here.]
-            </p>
-
-            <div class="project-gallery">
-                <!-- Add your image paths here -->
-            </div>
 
             <p class="status">Status: Completed and tested</p>
 
         </section>
 
+
         <!-- FUTURE PROJECTS -->
 
         <section class="project future">
+
             <p class="tag">PROJECT 02 · COMING SOON</p>
+
             <h2>Future Hardware Experiments</h2>
+
             <p>
                 More experiments in Arduino electronics,
                 digital logic, and embedded systems.
             </p>
+
         </section>
 
     </main>
+
+
+    <!-- FOOTER -->
 
     <footer>
         <p>Computer Engineering · Personal Technical Projects</p>
