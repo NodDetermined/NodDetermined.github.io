@@ -401,3 +401,92 @@ footer {
         font-size: 12px;
     }
 }
+
+
+/* SERIAL MONITOR CARDS */
+
+.arduino-page .serial-image {
+    display: flex;
+    flex-direction: column;
+    margin: 40px auto;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #f7f8f9;
+}
+
+.arduino-page .serial-image figcaption {
+    order: -1;               /* moves caption above the image */
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: #333;
+}
+
+.arduino-page .serial-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+
+/* COMPONENT LIST */
+
+.component-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid #222;
+    border-left: 1px solid #222;
+    margin: 25px 0;
+}
+
+.component {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #222;
+    border-bottom: 1px solid #222;
+    padding: 12px;
+}
+
+.component p {
+    margin: 0 0 10px;
+}
+
+.component img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    margin: auto;
+}
+
+@media (max-width: 600px) {
+    .component-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.explanation-image {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    margin: 20px auto;
+}
+
+/* NEUTRAL + BUTTON PRESS CARDS */
+
+.arduino-page .state-gallery figure {
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #f7f8f9;
+}
+
+.arduino-page .state-gallery figcaption {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: #333;
+}
+
+.arduino-page .state-gallery img {
+    height: auto;
+}
