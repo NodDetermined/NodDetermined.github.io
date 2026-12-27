@@ -1,3 +1,59 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fafafa;
+    color: #222;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: white;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.navbar a {
+    color: #222;
+    text-decoration: none;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 24px;
+}
+
+.logo {
+    font-weight: bold;
+}
+
+.intro {
+    font-size: 19px;
+    color: #555;
+    margin-bottom: 70px;
+}
+
+.project {
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 40px;
+    margin-bottom: 30px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+}
+
+
+
 
 * {
     box-sizing: border-box;
@@ -158,5 +214,190 @@ footer {
 
     .project-gallery {
         grid-template-columns: 1fr;
+    }
+}
+.arduino-page {
+    max-width: 950px;
+    margin: 70px auto;
+    padding: 20px;
+    line-height: 1.8;
+}
+
+.arduino-page h3 {
+    margin-top: 35px;
+}
+
+.arduino-page h4 {
+    margin-top: 25px;
+    margin-bottom: 8px;
+}
+
+.arduino-page figure {
+    margin: 0;
+}
+
+.arduino-page figcaption {
+    color: #777;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* CIRCUIT GALLERY */
+
+.circuit-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.circuit-gallery img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+}
+
+/* SERIAL MONITOR */
+
+.serial-image {
+    max-width: 750px;
+    margin: 25px auto;
+}
+
+.serial-image img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* FOUR-DIRECTION LED DISPLAY */
+
+.direction-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    gap: 15px;
+    max-width: 700px;
+    margin: 35px auto;
+    text-align: center;
+}
+
+.direction-card {
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 12px;
+    background: white;
+}
+
+.direction-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.direction-card figcaption {
+    font-weight: bold;
+    color: #333;
+    letter-spacing: 1px;
+}
+
+.direction-up {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.direction-left {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.direction-center {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6;
+    border: 1px dashed #bbb;
+    border-radius: 10px;
+    font-weight: bold;
+    color: #555;
+}
+
+.direction-right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.direction-down {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+/* YOUTUBE VIDEO */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 25px 0;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 9px;
+}
+
+/* SOURCE CODE LINK */
+
+.source-link {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #222;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+.source-link:hover {
+    background: #444;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .arduino-page {
+        margin: 30px auto;
+        padding: 16px;
+    }
+
+    .circuit-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .circuit-gallery img {
+        height: auto;
+    }
+
+    .direction-grid {
+        gap: 7px;
+    }
+
+    .direction-card {
+        padding: 6px;
+    }
+
+    .direction-card img {
+        height: 105px;
+    }
+
+    .direction-center {
+        font-size: 12px;
     }
 }
