@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultrasonic Parking Sensor | Engineering Journal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">ENGINEERING JOURNAL</a>
+        <nav>
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="arduino.html" class="nav-link">Arduino Projects</a>
+        </nav>
+    </header>
+
+    <main class="container arduino-page">
+
+        <p class="tag">HARDWARE · EMBEDDED SYSTEMS · ARDUINO</p>
+        <h1>Arduino Projects</h1>
+        <p class="intro">
+            Experiments in electronics and embedded systems using Arduino.
+            Projects 01 and beyond were developed using the
+            Freenove RFID Starter Kit V2.0.
+        </p>
+
+        <nav class="project-tabs">
+            <a href="arduino.html">01 · Joystick</a>
+            <a href="arduino-02.html" class="active">02 · Parking Sensor</a>
+        </nav>
+
+        <section class="project">
+
+            <p class="tag">PROJECT 02 · COMPLETED</p>
+            <h2>Ultrasonic Parking Sensor</h2>
+            <p>
+                A distance warning system built using an Arduino,
+                an HC-SR04 ultrasonic sensor, and four LEDs.
+            </p>
+
+            <!-- OVERVIEW -->
+            <h3>Project Overview</h3>
+            <p>
+                The objective was to turn distance into a visual warning.
+                The sensor measures how far away an object is, and more
+                LEDs light up as it gets closer.
+            </p>
+            <p>
+                The green LED lights first, followed by yellow and two reds.
+                When the object is extremely close, the LEDs blink.
+            </p>
+
+            <!-- COMPONENTS -->
+            <h3>Component List</h3>
+            <div class="component-grid">
+                <div class="component">
+                    <p>Control board x1</p>
+                    <img src="projects/Joystick_LED_Controller/images/Component-Arduino_UNO.jpg" alt="Arduino-compatible control board">
+                </div>
+                <div class="component">
+                    <img src="projects/Joystick_LED_Controller/images/Component-Breadboard.jpg" alt="Breadboard">
+                </div>
+                <div class="component">
+                    <img src="projects/Parking_Sensor_Ultrasonic/images/Ultrasonic_Sensor.jpg" alt="HC-SR04 ultrasonic sensor">
+                </div>
+                <div class="component">
+                    <img src="projects/Joystick_LED_Controller/images/Component-LEDs.jpg" alt="LED">
+                </div>
+                <div class="component">
+                    <img src="projects/Joystick_LED_Controller/images/Component-Resistors.jpg" alt="220 ohm resistor">
+                </div>
+                <div class="component">
+                    <img src="projects/Joystick_LED_Controller/images/Component-Jumper-Wires.jpg" alt="Jumper wire">
+                </div>
+            </div>
+            <p class="project-meta">Component images: Freenove tutorial</p>
+
+            <!-- HOW IT WORKS -->
+            <h3>How It Works</h3>
+            <p>
+                The Arduino sends a 10 microsecond pulse to the sensor's
+                trigger pin. The sensor then emits a 40 kHz burst of sound
+                and holds its echo pin high until the reflection returns.
+            </p>
+            <p>
+                The Arduino times that signal and calculates distance as
+                time × speed of sound ÷ 2, since the sound travels to the
+                object and back.
+            </p>
+
+            <!-- DEVELOPMENT -->
+            <h3>Project Development: Start to End</h3>
+
+            <h4>1. Learning the Ultrasonic Sensor</h4>
+            <p>
+                I had to learn how an ultrasonic sensor works and relearn
+                the physics involved: distance = speed × time. The sensor
+                sends out a sound too high-pitched for people to hear.
+            </p>
+            <p>
+                After sending the burst, the module sets Echo HIGH, and sets
+                it LOW when it detects the reflection. <code>pulseIn()</code>
+                measures how long Echo stays HIGH, in microseconds. If no
+                complete pulse arrives within <code>timeOut</code>, it returns 0.
+            </p>
+            <p>
+                The sound travels out and back, so for a distance d:
+                2d = v × t, so d = v × t / 2. For example, with a ping time
+                of 2,000 µs and v = 0.0343 cm/µs, d = 34.3 cm.
+            </p>
+
+            <h4>2. Planning the Warning Distances</h4>
+            <p>More LEDs light as an object gets closer:</p>
+            <ul>
+                <li>Over 30 cm: all off</li>
+                <li>30 cm or less: 1 on</li>
+                <li>22 cm or less: 2 on</li>
+                <li>14 cm or less: 3 on</li>
+                <li>8 cm or less: 4 on</li>
+                <li>5 cm or less: all 4 flashing (stop!)</li>
+            </ul>
+
+            <h4>3. Wiring and Fixing Logic Errors</h4>
+            <p>
+                After wiring it up, I ran into coding errors. First, all the
+                LEDs stayed lit, because my <code>while</code> loop for 5 cm
+                or closer never ended. There was also no visible blinking,
+                because I had no delay.
+            </p>
+            <p>
+                No echo returned 0, so when nothing was detected in range,
+                it kept blinking like crazy. I also accidentally took two
+                readings in a row. The first one interfered with the second,
+                which lit all the LEDs again.
+            </p>
+
+            <!-- CIRCUIT PHOTOGRAPHS -->
+            <h3>Circuit Design</h3>
+            <p>The completed circuit connects the sensor and four LEDs to the Arduino through a breadboard.</p>
+            <div class="circuit-gallery">
+                <figure>
+                    <img src="projects/Parking_Sensor_Ultrasonic/images/Ultrasonic-Circuit-Board1.jpg" alt="Parking sensor circuit, first view">
+                    <figcaption>Completed circuit — View 1</figcaption>
+                </figure>
+                <figure>
+                    <img src="projects/Parking_Sensor_Ultrasonic/images/Ultrasonic-Circuit-Board2.jpg" alt="Parking sensor circuit, second view">
+                    <figcaption>Completed circuit — View 2</figcaption>
+                </figure>
+            </div>
+
+            <!-- SERIAL READINGS -->
+            <h3>Reading the Distance</h3>
+            <p>The Serial Monitor shows the measured distance at each warning stage.</p>
+
+            <figure class="serial-image">
+                <img src="projects/Parking_Sensor_Ultrasonic/images/NoLED_ON-Serial-Pings.jpg" alt="Readings with no LEDs on">
+                <figcaption><strong>No LEDs:</strong> nothing within range.</figcaption>
+            </figure>
+            <figure class="serial-image">
+                <img src="projects/Parking_Sensor_Ultrasonic/images/oneLED_ON-Serial-Pings.jpg" alt="Readings with one LED on">
+                <figcaption><strong>One LED:</strong> the object has entered the first zone.</figcaption>
+            </figure>
+            <figure class="serial-image">
+                <img src="projects/Parking_Sensor_Ultrasonic/images/twoLED_ON-Serial-Pings.jpg" alt="Readings with two LEDs on">
+                <figcaption><strong>Two LEDs:</strong> the object is getting closer.</figcaption>
+            </figure>
+            <figure class="serial-image">
+                <img src="projects/Parking_Sensor_Ultrasonic/images/threeLED_ON-Serial-Pings.jpg" alt="Readings with three LEDs on">
+                <figcaption><strong>Three LEDs:</strong> the object is close.</figcaption>
+            </figure>
+            <figure class="serial-image">
+                <img src="projects/Parking_Sensor_Ultrasonic/images/fourLED_ON-Serial-Pings.jpg" alt="Readings with four LEDs on">
+                <figcaption><strong>Four LEDs:</strong> stop.</figcaption>
+            </figure>
+
+            <!-- LED DEMONSTRATION -->
+            <h3>LED Warning Demonstration</h3>
+            <p>The photographs below show each warning stage.</p>
+            <div class="circuit-gallery state-gallery">
+                <figure>
+                    <figcaption><strong>No LEDs</strong></figcaption>
+                    <img src="projects/Parking_Sensor_Ultrasonic/images/NoLED-ON.jpg" alt="No LEDs lit">
+                </figure>
+                <figure>
+                    <figcaption><strong>One LED</strong></figcaption>
+                    <img src="projects/Parking_Sensor_Ultrasonic/images/oneLED-ON.jpg" alt="One LED lit">
+                </figure>
+                <figure>
+                    <figcaption><strong>Two LEDs</strong></figcaption>
+                    <img src="projects/Parking_Sensor_Ultrasonic/images/twoLED-ON.jpg" alt="Two LEDs lit">
+                </figure>
+                <figure>
+                    <figcaption><strong>Three LEDs</strong></figcaption>
+                    <img src="projects/Parking_Sensor_Ultrasonic/images/threeLED-ON.jpg" alt="Three LEDs lit">
+                </figure>
+                <figure>
+                    <figcaption><strong>Four LEDs</strong></figcaption>
+                    <img src="projects/Parking_Sensor_Ultrasonic/images/fourLED-ON.jpg" alt="Four LEDs lit">
+                </figure>
+            </div>
+
+            <!-- VIDEO -->
+            <h3>Full Project Demonstration</h3>
+            <p>The following video shows the parking sensor in operation.</p>
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/jwvVK4N6iZY"
+                    title="Ultrasonic Parking Sensor Demonstration"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- SOURCE CODE -->
+            <h3>Arduino Source Code</h3>
+            <p>The program times the echo, converts it to centimetres, and switches the LEDs by distance.</p>
+            <a class="source-link" href="projects/Parking_Sensor_Ultrasonic/Parking_Sensor_Ultrasonic.ino" target="_blank">
+                Download/View Arduino Source Code →
+            </a>
+
+            <!-- REFLECTION -->
+            <h3>What I Learned</h3>
+            <ul>
+                <li>How an ultrasonic sensor measures distance</li>
+                <li>How to time a signal with pulseIn()</li>
+                <li>How to control LEDs with comparisons</li>
+                <li>What to do when the sensor gets no echo</li>
+                <li>How to use the Serial Monitor to find bugs</li>
+            </ul>
+
+            <p class="status">Status: Completed and tested</p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Computer Engineering · Personal Technical Projects</p>
+        <p>© <span id="year"></span> Engineering Journal</p>
+    </footer>
+
+</body>
+</html>
