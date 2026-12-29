@@ -490,3 +490,32 @@ footer {
 .arduino-page .state-gallery img {
     height: auto;
 }
+/* PROJECT SUB-TABS */
+
+.project-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 16px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #ddd;
+}
+
+.project-tabs a {
+    padding: 8px 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    color: #222;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.project-tabs a:hover {
+    background: #eee;
+}
+
+.project-tabs a.active {
+    background: #222;
+    color: white;
+}
